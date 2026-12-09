@@ -52,6 +52,15 @@ export default function Form({ metrics }) {
         <div className="form-group">
           <label htmlFor="name">Employee Name</label>
 
+          {/* <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter employee name"
+            required
+            disabled={isPending}
+          /> */}
+
           <select
             id="name"
             name="name"
