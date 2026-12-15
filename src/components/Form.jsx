@@ -1,5 +1,5 @@
 import { useActionState } from "react";
-import supabase from "./supabase-client";
+import supabase from "../supabase-client";
 
 export default function Form({ metrics }) {
   const [error, submitAction, isPending] = useActionState(actionFunction);
@@ -19,7 +19,9 @@ export default function Form({ metrics }) {
 
     if (error) {
       console.error("Error", error);
-      throw new Error(error);
+      throw new Error(
+        error?.message || "An error occurred while submitting the form.",
+      );
     }
 
     return null;
@@ -45,7 +47,7 @@ export default function Form({ metrics }) {
         {error && (
           <div className="form-error" role="alert">
             <span>!</span>
-            {error}
+            {error?.message || "An error occurred while submitting the form."}
           </div>
         )}
 
